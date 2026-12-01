@@ -24,9 +24,8 @@ main :: proc() {
 
 	for line in strings.split_lines(text, context.allocator) {
 		number, ok := strconv.parse_int(line)
-		fmt.printfln("%i", number)
 		if !ok {
-			fmt.eprintln("Not a number")
+			continue
 		} else {
 			if number in result_map {
 				result_map[number] += 1
@@ -50,9 +49,15 @@ main :: proc() {
 	count := min(3, len(entries))
 	sum := 1
 	for e in entries[:count] {
-		fmt.println(e.key, e.value)
 		sum *= e.key
 	}
 
-	fmt.printfln("Result: %d", sum)
+	slice.reverse(entries[:])
+	sum2 := 1
+	for e in entries[:count] {
+		sum2 *= e.key
+	}
+
+	fmt.printfln("Result part 1: %d", sum)
+	fmt.printfln("Result part 2: %d", sum2)
 }
